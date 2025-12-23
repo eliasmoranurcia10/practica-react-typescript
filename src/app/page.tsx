@@ -1,9 +1,45 @@
+'use client'
+import { useState, useEffect } from "react";
+import { RandomFox } from "./components/RandomFox";
 
+const getRandomFox = (): number => {
+  return Math.floor(Math.random() * 123) + 1;
+};
+
+const generateId = () => Math.random().toString(36).substring(2, 9);
+
+type ImageItem = {
+  id: string, 
+  url: string
+};
 
 export default function Home() {
+
+  const [images, setImages] = useState<Array<ImageItem>>([]);
+
+  useEffect(() => {
+    setImages([
+      { id: `${generateId()}`, url: `https://randomfox.ca/images/${getRandomFox()}.jpg` },
+      { id: `${generateId()}`, url: `https://randomfox.ca/images/${getRandomFox()}.jpg` },
+      { id: `${generateId()}`, url: `https://randomfox.ca/images/${getRandomFox()}.jpg` },
+      { id: `${generateId()}`, url: `https://randomfox.ca/images/${getRandomFox()}.jpg` }
+    ]);
+  }, []);
+  
   return (
-    <h1 className="text-3xl font-bold underline">
-      Hello world!
-    </h1>
+    <div>
+      <h1 className="text-3xl font-bold underline">
+        Hello world!
+      </h1>
+      {
+        images.map(({id, url})=> (
+          <div key={id} className="p-4">
+            <RandomFox image={url} />
+          </div>
+        ))
+      }
+    </div>
   );
 }
+
+
