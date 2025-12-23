@@ -1,12 +1,11 @@
 import type { JSX } from "react"
 
 type Props = {
-    image: string,
-    alt: string
+    image: string
 };
 
-export const RandomFox = ({image, alt}: Props): JSX.Element => {
-    return <img width={320} height="auto" src={image} className="rounded-border" alt={alt} />
+export const RandomFox = ({image}: Props): JSX.Element => {
+    return <img width={320} height="auto" src={image} className="rounded-border"/>
 }
 
 
