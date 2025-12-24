@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from "react";
+import { useState, useEffect, MouseEventHandler } from "react";
 import { RandomFox } from "./components/RandomFox";
 
 const getRandomFox = (): number => {
@@ -17,6 +17,7 @@ export default function Home() {
 
   const [images, setImages] = useState<Array<ImageItem>>([]);
 
+  /* 
   useEffect(() => {
     setImages([
       { id: `${generateId()}`, url: `https://randomfox.ca/images/${getRandomFox()}.jpg` },
@@ -24,13 +25,26 @@ export default function Home() {
       { id: `${generateId()}`, url: `https://randomfox.ca/images/${getRandomFox()}.jpg` },
       { id: `${generateId()}`, url: `https://randomfox.ca/images/${getRandomFox()}.jpg` }
     ]);
-  }, []);
+  }, []); 
+  */
+
+  const addNewFox: MouseEventHandler<HTMLButtonElement> = (event) => {
+
+    const newImageItem: ImageItem = { 
+      id: `${generateId()}`, 
+      url: `https://randomfox.ca/images/${getRandomFox()}.jpg` 
+    };
+
+    setImages([...images, newImageItem]);
+
+  }
   
   return (
     <div>
       <h1 className="text-3xl font-bold underline">
         Hello world!
       </h1>
+      <button onClick={addNewFox}>Agregar nuevo Zorro</button>
       {
         images.map(({id, url})=> (
           <div key={id} className="p-4">
