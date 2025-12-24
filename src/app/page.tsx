@@ -1,6 +1,6 @@
 'use client'
 import { useState, useEffect, MouseEventHandler } from "react";
-import { RandomFox } from "./components/RandomFox";
+import { LazyImage } from "./components/RandomFox";
 
 const getRandomFox = (): number => {
   return Math.floor(Math.random() * 123) + 1;
@@ -48,7 +48,13 @@ export default function Home() {
       {
         images.map(({id, url})=> (
           <div key={id} className="p-4">
-            <RandomFox image={url} />
+            <LazyImage 
+              src={url} 
+              width={320} 
+              height="auto"
+              title="Random Fox"
+              className="rounded bg-gray-300" 
+            />
           </div>
         ))
       }
