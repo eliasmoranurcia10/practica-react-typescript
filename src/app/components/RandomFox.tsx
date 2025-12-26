@@ -1,11 +1,43 @@
-import type { JSX } from "react"
+import { JSX, useRef, useEffect, useState } from "react"
+import type { ImgHTMLAttributes } from "react";
 
-type Props = {
-    image: string
+type LazyImageProps = {
+    src: string
 };
 
-export const RandomFox = ({image}: Props): JSX.Element => {
-    return <img width={320} height="auto" src={image} className="rounded-border"/>
+type ImageNative = ImgHTMLAttributes<HTMLImageElement>;
+
+type Props = LazyImageProps & ImageNative;
+
+export const LazyImage = ({src, ...imgProps}: Props): JSX.Element => {
+    const node = useRef<HTMLImageElement>(null);
+    const [currentSrc, setCurrentSrc] = useState<string>(
+        "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiLz4="
+    );
+
+    useEffect(() => {
+        // nuevo observador
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    setCurrentSrc(src);
+                }
+            });
+        });
+
+        // observador esta observado nuestro nodo
+        if(node.current) {
+            observer.observe(node.current);
+        }
+        // desconectar
+        return () => observer.disconnect();
+    }, [src]);
+
+    return <img 
+        ref={node} 
+        src={currentSrc}  
+        {...imgProps} 
+    />
 }
 
 
